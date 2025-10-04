@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Classic Chocolate Chip Cookies</title>
+  <meta name="description" content="A simple, reliable chocolate chip cookie recipe with crispy edges and chewy centers." />
+  <meta property="og:title" content="Classic Chocolate Chip Cookies" />
+  <meta property="og:description" content="A simple, reliable chocolate chip cookie recipe with crispy edges and chewy centers." />
+  <meta property="og:type" content="article" />
+  <style>
+    :root{
+      --bg:#ffddf7;
+      --card:#ffffff;
+      --text:#2b2b2b;
+      --muted:#6b6b6b;
+      --accent:#7a4c2b;
+      --accent-2:#b37b50;
+      --ring:#e7dacd;
+    }
+    * { box-sizing:border-box; }
+    html,body{ height:100% }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji", "Segoe UI Symbol";
+      color:var(--text);
+      background: radial-gradient(1200px 600px at 20% -10%, #fff1e3 0, transparent 60%), var(--bg);
+      line-height:1.55;
+    }
+    a{ color:var(--accent); text-decoration: none; }
+    header{
+      max-width: 1000px;
+      margin: 24px auto 0;
+      padding: 16px 20px;
+    }
+    .title{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+    .title h1{
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      margin:0;
+      letter-spacing:.2px;
+    }
+    .tag{
+      background: #f2e6db;
+      color:#4b3425;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:.9rem;
+    }
+    .wrap{
+      max-width: 1000px;
+      margin: 8px auto 48px;
+      padding: 0 20px 20px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:24px;
+    }
+    @media (max-width: 900px){
+      .wrap{ grid-template-columns: 1fr; }
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--ring);
+      border-radius:16px;
+      box-shadow: 0 10px 28px rgba(0,0,0,.06);
+      overflow:hidden;
+    }
+    .hero{
+      position:relative;
+      aspect-ratio: 16 / 9;
+      background: #f0e9e2;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+    .hero img{
+      width:100%; height:100%; object-fit:cover;
+      display:block;
+      filter: contrast(1.02) saturate(1.02);
+    }
+    .content{ padding: 20px; }
+    .meta{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:12px;
+      margin: 8px 0 16px;
+    }
+    .meta div{
+      background:#ffc4f2;
+      border:1px dashed #ff8fe1;
+      padding:10px 12px;
+      border-radius:12px;
+      text-align:center;
+      font-size:.95rem;
+    }
+    .meta strong{ display:block; font-size:.85rem; color:#5a3d27; text-transform:uppercase; letter-spacing:.04em; }
+    .controls{
+      display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin: 8px 0 14px;
+    }
+    .controls input[type="number"]{
+      width: 88px; padding:8px 10px; font-size:1rem; border-radius:10px; border:1px solid var(--ring);
+      background:#fff; outline: none;
+    }
+    .btn{
+      border:1px solid var(--ring);
+      background: linear-gradient(#fff, #fffaf6);
+      padding:10px 14px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .btn:hover{ filter:brightness(0.98); }
+    h2{
+      font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+      margin: 12px 0 8px;
+    }
+    ul, ol{ margin: 8px 0 0 20px; }
+    .ing-list li{ margin: 6px 0; }
+    .amt{ font-variant-numeric: tabular-nums; font-weight: 650; }
+    .aside{
+      padding: 16px 20px;
+      display:grid; gap:16px;
+    }
+    .note{
+      background:#fffaf6; border:1px solid var(--ring); padding:14px 16px; border-radius:12px; font-size:.95rem;
+    }
+    .nutrition{
+      width:100%;
+      border-collapse:collapse;
+      font-size:.95rem;
+    }
+    .nutrition td{
+      padding:8px 0; border-bottom:1px dashed #ffc4f1;
+    }
+    .footer{
+      text-align:center; color:var(--muted); font-size:.9rem; padding: 14px 0 24px;
+    }
+    .sr-only{
+      position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+    }
+    .print-tip{ color:#7a6a5e; font-size:.9rem; }
+    code.small { background:#f9ccea; border:1px solid #ffa1ee; padding:2px 6px; border-radius:5px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title">
+      <h1>Classic Chocolate Chip Cookies</h1>
+      <span class="tag" aria-label="Difficulty: Easy">Easy</span>
+    </div>
+    <p class="print-tip">Use the servings box to scale ingredients, then <button class="btn" onclick="window.print()" aria-label="Print recipe">Print</button>.</p>
+  </header>
+
+  <main class="wrap">
+    <article class="card" aria-labelledby="recipe-title">
+      <figure class="hero">
+        <!-- Replace with your own image file if desired -->
+        <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?q=80&w=1600&auto=format&fit=crop" width="1600" height="900" alt="Freshly baked chocolate chip cookies on a tray" />
+      </figure>
+      <div class="content">
+        <h2 id="recipe-title">Why you’ll love these</h2>
+        <p>Buttery, crisp at the edges, and chewy in the centers—the cookies you crave with pantry-staple ingredients.</p>
+
+        <section aria-labelledby="recipe-meta">
+          <h2 id="recipe-meta" class="sr-only">Recipe details</h2>
+          <div class="meta">
+            <div><strong>Prep</strong> 15 min</div>
+            <div><strong>Cook</strong> 10–12 min</div>
+            <div><strong>Total</strong> ~30 min</div>
+            <div><strong>Yield</strong> <span id="yield">24</span> cookies</div>
+          </div>
+
+          <div class="controls" aria-label="Recipe controls">
+            <label for="servings"><strong>Servings (cookies):</strong></label>
+            <input id="servings" type="number" min="6" step="2" value="24" aria-describedby="servings-help" />
+            <span id="servings-help" class="sr-only">Change this to scale the ingredient amounts.</span>
+            <button class="btn" id="resetBtn" type="button">Reset</button>
+            <button class="btn" type="button" onclick="window.print()" aria-label="Print this recipe">Print</button>
+          </div>
+        </section>
+
+        <section aria-labelledby="ingredients">
+          <h2 id="ingredients">Ingredients</h2>
+          <ul class="ing-list">
+            <li><span class="amt" data-qty="2.25" data-kind="cup">2 1/4</span> cups all-purpose flour</li>
+            <li><span class="amt" data-qty="1" data-kind="tsp">1</span> tsp baking soda</li>
+            <li><span class="amt" data-qty="1" data-kind="tsp">1</span> tsp fine salt</li>
+            <li><span class="amt" data-qty="1" data-kind="cup">1</span> cup unsalted butter, softened</li>
+            <li><span class="amt" data-qty="0.75" data-kind="cup">3/4</span> cup granulated sugar</li>
+            <li><span class="amt" data-qty="0.75" data-kind="cup">3/4</span> cup packed brown sugar</li>
+            <li><span class="amt" data-qty="2" data-kind="piece">2</span> large eggs</li>
+            <li><span class="amt" data-qty="2" data-kind="tsp">2</span> tsp vanilla extract</li>
+            <li><span class="amt" data-qty="2" data-kind="cup">2</span> cups semisweet chocolate chips</li>
+            <li><span class="amt" data-qty="1" data-kind="cup">1</span> cup chopped toasted nuts (optional)</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="steps">
+          <h2 id="steps">Steps</h2>
+          <ol>
+            <li>Heat oven to 350°F (175°C). Line 2 baking sheets with parchment.</li>
+            <li>Whisk flour, baking soda, and salt in a bowl.</li>
+            <li>Cream butter and both sugars until fluffy (2–3 min). Beat in eggs one at a time, then vanilla.</li>
+            <li>Mix in dry ingredients just until combined. Fold in chips (and nuts if using).</li>
+            <li>Scoop 1½ tbsp mounds (about a heaping tablespoon) 2 inches apart.</li>
+            <li>Bake 10–12 minutes until edges are golden and centers look set. Cool on sheet 2 minutes, then transfer to a rack.</li>
+          </ol>
+        </section>
+      </div>
+    </article>
+
+    <aside class="card aside" aria-labelledby="tips">
+      <section>
+        <h2 id="tips">Tips</h2>
+        <div class="note">
+          For chewier cookies, chill the dough 30 minutes. For thicker cookies, bake from cold dough and don’t flatten the scoops.
+        </div>
+      </section>
+
+      <section aria-labelledby="nutrition">
+        <h2 id="nutrition">Approx. nutrition (per cookie)</h2>
+        <table class="nutrition" role="table" aria-label="Nutrition facts per cookie">
+          <tbody>
+            <tr><td>Calories</td><td>~210</td></tr>
+            <tr><td>Carbs</td><td>26 g</td></tr>
+            <tr><td>Fat</td><td>11 g</td></tr>
+            <tr><td>Protein</td><td>3 g</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="storage">
+        <h2 id="storage">Storage</h2>
+        <div class="note">
+          Keeps 3–4 days in an airtight container at room temp. Dough balls freeze up to 2 months—bake from frozen, adding 1–2 minutes.
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    © <span id="year"></span> Your Kitchen • Recipe card generated with ❤️
+  </footer>
+
+  <!-- Structured data for rich previews -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Recipe",
+    "name": "Classic Chocolate Chip Cookies",
+    "description": "Buttery, crisp at the edges, and chewy in the center.",
+    "image": ["https://images.unsplash.com/photo-1499636136210-6f4ee915583e"],
+    "recipeCategory": "Dessert",
+    "recipeCuisine": "American",
+    "keywords": "cookies, chocolate chip",
+    "author": { "@type": "Person", "name": "You" },
+    "prepTime": "PT15M",
+    "cookTime": "PT12M",
+    "totalTime": "PT30M",
+    "recipeYield": "24 cookies",
+    "recipeIngredient": [
+      "2 1/4 cups all-purpose flour",
+      "1 tsp baking soda",
+      "1 tsp fine salt",
+      "1 cup unsalted butter",
+      "3/4 cup granulated sugar",
+      "3/4 cup packed brown sugar",
+      "2 large eggs",
+      "2 tsp vanilla extract",
+      "2 cups semisweet chocolate chips",
+      "1 cup chopped toasted nuts (optional)"
+    ],
+    "recipeInstructions": [
+      "Heat oven to 350°F (175°C). Line 2 baking sheets with parchment.",
+      "Whisk flour, baking soda, and salt.",
+      "Cream butter and sugars; beat in eggs and vanilla.",
+      "Mix in dry ingredients; fold in chips (and nuts).",
+      "Scoop 1½ tbsp mounds on sheets.",
+      "Bake 10–12 min until edges are golden; cool briefly and move to rack."
+    ]
+  }
+  </script>
+
+  <script>
+    (function(){
+      const baseYield = 24; // base cookies
+      const yieldEl = document.getElementById('yield');
+      const input = document.getElementById('servings');
+      const resetBtn = document.getElementById('resetBtn');
+      const yearEl = document.getElementById('year');
+      yearEl.textContent = new Date().getFullYear();
+
+      const amtEls = Array.from(document.querySelectorAll('.amt'))
+        .map(el => ({ el, qty: parseFloat(el.dataset.qty), kind: el.dataset.kind || '' }));
+
+      function toNiceFraction(num){
+        // Round to nearest quarter for readable measures
+        const isEggs = false;
+        const rounded = Math.round(num * 4) / 4;
+        const whole = Math.floor(rounded + 1e-9);
+        const frac = rounded - whole;
+
+        const map = { 0: '', 0.25: '1/4', 0.5: '1/2', 0.75: '3/4' };
+        const fracStr = map[Math.round(frac*100)/100] || '';
+
+        if (whole === 0 && fracStr) return fracStr;
+        if (fracStr) return `${whole} ${fracStr}`.trim();
+        return `${whole}`;
+      }
+
+      function update(){
+        const target = Math.max(6, Math.round(parseInt(input.value || baseYield, 10)));
+        input.value = target;
+        yieldEl.textContent = target;
+
+        const factor = target / baseYield;
+        amtEls.forEach(({ el, qty, kind }) => {
+          const newQty = qty * factor;
+
+          if (kind === 'piece') {
+            // whole-number items like eggs
+            el.textContent = String(Math.max(1, Math.round(newQty)));
+          } else if (kind === 'tsp' || kind === 'tbsp' || kind === 'cup') {
+            el.textContent = toNiceFraction(newQty);
+          } else {
+            el.textContent = (Math.round(newQty * 10) / 10).toString();
+          }
+        });
+      }
+
+      input.addEventListener('input', update);
+      resetBtn.addEventListener('click', () => { input.value = baseYield; update(); });
+      update();
+    })();
+  </script>
+</body>
+</html>
